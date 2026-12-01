@@ -1,0 +1,14 @@
+{
+  "slug": "VitaliHahnSaks",
+  "issue": "TuriMath/vitali-hahn-saks-theorem#1",
+  "tier": 3,
+  "source": "Wikipedia, Vitali–Hahn–Saks theorem (bullets 1 and 2); Dunford & Schwartz, Linear Operators I, III.7",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 1, "equiv": 1, "prove": 1},
+  "mathlib_lemmas": ["MeasureTheory.Lp", "MeasureTheory.indicatorConstLp", "nonempty_interior_of_iUnion_of_closed", "IsClosed.completeSpace_coe", "TendstoInMeasure.exists_seq_tendsto_ae", "MeasureTheory.measure_limsup_atTop_eq_zero", "MeasureTheory.tendsto_measure_iInter_atTop", "MeasureTheory.VectorMeasure.norm_apply_le_bound", "MeasureTheory.VectorMeasure.le_variation", "MeasureTheory.VectorMeasure.exists_lt_sum_of_lt_variation", "MeasureTheory.Measure.sum", "ENNReal.tendsto_tsum_compl_atTop_zero"],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Baire-category argument on the indicators of measurable sets, a closed subset of L^1(m) (so complete); uniform absolute continuity from a ball in some F_k. Uniform boundedness via a decomposition of S into finitely many pieces that are small or delta-indivisible (no atom theory needed). Countable additivity of the limit from uniformly small tails. Mathlib lacked finiteness of the variation of a complex measure; derived from VectorMeasure.bound + a 4K bound."
+}

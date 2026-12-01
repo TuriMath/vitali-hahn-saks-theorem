@@ -1,1 +1,4 @@
 # sha256  path. Statements locked after their A<->B PR merged. Lines are only ever added (scripts/gate.py, check 6).
+00c6e28380234aab39738835db51fb981f768dc0c7dc9656a87aee7401f617eb  Theorems/VitaliHahnSaks/A.lean
+70114408d7c264819f53cd9fc7f755d06e501b53d98c70518a0c6e6391138585  Theorems/VitaliHahnSaks/B.lean
+c12bf8617301e50f1aac85e3cec98c3ddcef0529299f3408d6ab266fb4b53004  Theorems/VitaliHahnSaks/Equiv.lean

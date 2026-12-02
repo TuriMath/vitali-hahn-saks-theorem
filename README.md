@@ -1,27 +1,22 @@
-# <Theorem name>
+# Vitali–Hahn–Saks theorem
 
-**Statement.** <One sentence: what the theorem says, in plain words.>
+Let `(S, 𝓑)` be a measurable space and `(λₙ)` a sequence of finite complex measures such that `λ(B) = lim λₙ(B)` exists in `ℂ` for every measurable `B`. Then `λ` is countably additive, hence a finite complex measure, and `sup ‖λₙ‖_TV < ∞` and `‖λ‖_TV < ∞`. Moreover, if `m` is a finite measure with `|λₙ| ≪ m` for all `n`, then `|λ| ≪ m`, and the `λₙ` are uniformly absolutely continuous with respect to `m`: for every `ε > 0` there is `δ > 0` with `m(B) < δ ⇒ |λₙ(B)| < ε` for all `n`. The Lean statement covers these first two bullets of the source (countable additivity and boundedness; absolute continuity).
 
-**Source.** <Where it comes from, e.g. Wiedijk, *Formalizing 100 Theorems*, item N.>
+**Source:** Wikipedia, "Vitali–Hahn–Saks theorem"; Dunford and Schwartz, *Linear Operators I*, III.7.
+**Status:** verified, Tier 3.
 
-This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+## What is checked
 
-## What is here
+`Theorems/VitaliHahnSaks/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
+`A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
 
-| File | What it is |
-|---|---|
-| [`Theorems/<Slug>/A.lean`](Theorems/<Slug>/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/<Slug>/B.lean`](Theorems/<Slug>/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/<Slug>/Equiv.lean`](Theorems/<Slug>/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/<Slug>/Proof.lean`](Theorems/<Slug>/Proof.lean) | The proof of the theorem |
-| [`data/tasks/<Slug>.json`](data/tasks/<Slug>.json) | Metadata: attempts, Mathlib lemmas used, notes |
-| [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+## Proof
 
-## How it was proved
+A Baire-category argument on the indicators of measurable sets, which form a closed subset of `L¹(m)` and so a complete space. Uniform absolute continuity comes from a ball inside one of the closed sets `F_k`. Uniform boundedness comes from decomposing `S` into finitely many pieces that are either small or `δ`-indivisible, so no atom theory is needed. Countable additivity of the limit follows from uniformly small tails. Mathlib lacked finiteness of the variation of a complex measure; it is derived from `VectorMeasure.bound` and a `4K` bound.
 
-<Two or three sentences on the proof strategy, and which Mathlib lemmas it uses. If parked instead: say why, here.>
+Main Mathlib lemmas: `MeasureTheory.Lp`, `MeasureTheory.indicatorConstLp`, `nonempty_interior_of_iUnion_of_closed`, `IsClosed.completeSpace_coe`, `TendstoInMeasure.exists_seq_tendsto_ae`, `MeasureTheory.measure_limsup_atTop_eq_zero`, `MeasureTheory.VectorMeasure.le_variation`, `MeasureTheory.VectorMeasure.exists_lt_sum_of_lt_variation`, `ENNReal.tendsto_tsum_compl_atTop_zero`.
 
-## Checking it yourself
+## Check it yourself
 
 ```
 lake exe cache get
@@ -29,4 +24,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain and Mathlib are pinned in `lean-toolchain` and `lake-manifest.json`.
+Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
